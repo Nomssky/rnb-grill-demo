@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&B Grill, Yogyakarta (Konsep Demo)</title>
+<meta name="description" content="Konsep website untuk R&B Grill, steakhouse, catering, dan meat shop di Yogyakarta. Halaman demo, bukan situs resmi.">
+<meta name="theme-color" content="#17110E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="R&B Grill, Yogyakarta (Konsep Demo)">
+<meta property="og:description" content="Steakhouse, katering, dan meat shop di Yogyakarta. Halaman konsep demo, bukan situs resmi.">
+<link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coal:#17110E;--coal2:#211813;--cream:#F3E7D3;--paper:#FBF5EA;--red:#C83524;--red-deep:#9C2417;
+  --brass:#D2A25B;--ink:#1B1310;--muted:#6A594C;--line:rgba(27,19,16,.18);--line-light:rgba(243,231,211,.2);
+  --display:"Alfa Slab One",Georgia,serif;--body:"Barlow",system-ui,sans-serif;
+  --wrap:1240px;--gutter:clamp(20px,4vw,52px);--sect:clamp(72px,9vw,122px);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.02rem;line-height:1.65;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;height:auto;}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0;}
+ul,ol{padding:0;list-style:none;}
+a{color:inherit;}
+button{font:inherit;color:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter);}
+.skip{position:absolute;left:12px;top:-120px;z-index:100;background:var(--red);color:#fff;padding:12px 18px;text-decoration:none;font-weight:600;}
+.skip:focus{top:12px;}
+section[id]{scroll-margin-top:10px;}
+.demo-bar{background:var(--coal2);color:#CDB9A5;font-size:.78rem;line-height:1.5;padding:9px 16px;text-align:center;}
+.demo-bar strong{color:var(--brass);letter-spacing:.1em;margin-right:6px;}
+.dark{background:var(--coal);color:var(--cream);}
+.dark :focus-visible{outline-color:var(--brass);}
+
+/* header */
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;}
+.brand strong{font-family:var(--display);font-weight:400;font-size:1.45rem;letter-spacing:.01em;line-height:1;color:var(--ink);}
+.brand small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.3;border-left:1px solid var(--line);padding-left:12px;font-weight:600;}
+.nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px);}
+.nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--ink);transition:color .2s;}
+.nav a:hover{color:var(--red);}
+.nav .nav-cta{background:var(--red);color:#fff;padding:0 20px;border-radius:2px;transition:background-color .2s,transform .18s;}
+.nav .nav-cta:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px);}
+.menu-btn{display:none;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;font-weight:600;font-size:.85rem;}
+
+/* hero */
+.hero{padding-bottom:clamp(44px,6vw,80px);}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,5vw,76px);align-items:center;}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:20px;}
+.kicker::before{content:"";width:26px;height:2px;background:var(--red);}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.4vw,5rem);line-height:1.02;letter-spacing:.005em;color:var(--cream);text-wrap:balance;}
+.hero h1 em{font-style:normal;color:var(--brass);}
+.hero__lead{margin-top:22px;max-width:46ch;color:#D4C4B1;font-size:1.04rem;}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1px solid currentColor;border-radius:2px;background:transparent;color:var(--cream);font-family:var(--body);font-weight:700;font-size:.92rem;letter-spacing:.03em;text-decoration:none;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s,color .2s,border-color .2s;}
+.btn--red{background:var(--red);border-color:var(--red);color:#fff;}
+.btn--red:hover{background:var(--brass);border-color:var(--brass);color:var(--ink);transform:translateY(-2px);}
+.btn--ghost:hover{background:var(--cream);color:var(--ink);transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.hero__hours{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line-light);font-size:.86rem;color:#CDB9A5;font-weight:500;}
+.hero__hours strong{color:var(--cream);font-weight:700;}
+.hero__media{position:relative;padding:0 0 16px 16px;}
+.hero__media::before{content:"";position:absolute;left:0;bottom:0;width:70%;height:76%;border:1px solid var(--brass);z-index:0;}
+.hero__frame{position:relative;z-index:1;overflow:hidden;background:var(--coal2);aspect-ratio:4/5;}
+.hero__frame img{width:100%;height:100%;object-fit:cover;animation:heroIn 1.4s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes heroIn{from{transform:scale(1.06);}to{transform:scale(1);}}
+.hero__tag{position:absolute;z-index:2;left:-10px;bottom:24%;background:var(--red);color:#fff;padding:12px 18px;font-family:var(--display);font-size:1rem;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,.35);}
+.hero__tag small{display:block;font-family:var(--body);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;opacity:.92;}
+
+/* section head */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 44px;margin-bottom:clamp(32px,4.5vw,52px);}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.6rem);line-height:1.04;}
+.sec-head h2 em{font-style:normal;color:var(--red);}
+.dark .sec-head h2 em{color:var(--brass);}
+.sec-head > p{max-width:38ch;color:var(--muted);font-size:.95rem;padding-bottom:5px;}
+.dark .sec-head > p{color:#CDB9A5;}
+
+/* menu */
+.menu-sec{padding-block:var(--sect);}
+.menu-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4vw,58px);align-items:start;}
+.menu-block{border-top:2px solid var(--ink);padding-top:20px;}
+.menu-block + .menu-block{margin-top:34px;}
+.menu-block h3{font-family:var(--display);font-weight:400;font-size:1.42rem;line-height:1.15;margin-bottom:6px;}
+.menu-block > p.menu-sub{font-size:.85rem;color:var(--muted);margin-bottom:14px;}
+.dish{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);}
+.dish__name{font-weight:600;font-size:1.01rem;line-height:1.4;}
+.dish__name small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:2px;}
+.dish__dots{flex:1;border-bottom:1.5px dotted rgba(27,19,16,.4);transform:translateY(-4px);min-width:14px;}
+.dish__price{font-family:var(--display);font-size:1.06rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.menu-hot{background:var(--coal);color:var(--cream);padding:clamp(22px,3vw,36px);border-top:4px solid var(--red);}
+.menu-hot h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;color:var(--cream);margin-bottom:6px;}
+.menu-hot > p.menu-sub{color:#CDB9A5;font-size:.88rem;margin-bottom:18px;}
+.menu-hot .dish{border-bottom-color:var(--line-light);}
+.menu-hot .dish__name{color:var(--cream);}
+.menu-hot .dish__name small{color:#C4B09B;}
+.menu-hot .dish__dots{border-bottom-color:rgba(243,231,211,.35);}
+.menu-hot .dish__price{color:var(--brass);}
+.menu-hot .menu-note{margin-top:14px;font-size:.82rem;color:#C4B09B;line-height:1.6;}
+.menu-foot{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;}
+.menu-foot p{font-size:.84rem;color:var(--muted);max-width:56ch;}
+.textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;}
+.textlink:hover{color:var(--ink);}
+
+/* specials */
+.specials{padding-block:var(--sect);background:var(--coal);color:var(--cream);}
+.special-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);}
+.special{background:var(--coal2);display:flex;flex-direction:column;}
+.special img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);}
+.special{overflow:hidden;}
+.special:hover img{transform:scale(1.035);}
+.special__body{padding:16px 16px 20px;}
+.special__body h3{font-family:var(--display);font-weight:400;font-size:1.12rem;line-height:1.25;color:var(--cream);}
+.special__body p{margin-top:6px;font-size:.86rem;color:#C4B09B;line-height:1.55;}
+.specials__note{margin-top:18px;font-size:.82rem;color:#B8A48F;}
+
+/* strip */
+.photostrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--coal);}
+.photostrip figure{overflow:hidden;aspect-ratio:4/3;background:var(--coal2);}
+.photostrip img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+.photostrip figure:hover img{transform:scale(1.04);}
+
+/* tempat */
+.place{padding-block:var(--sect);}
+.place__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,76px);align-items:center;}
+.place__photo{position:relative;}
+.place__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;}
+.place h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.6rem);line-height:1.04;margin-bottom:18px;}
+.place h2 em{font-style:normal;color:var(--red);}
+.place__lead{color:var(--muted);max-width:46ch;}
+.hours{margin-top:26px;border-top:2px solid var(--ink);}
+.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);}
+.hours dt{font-weight:700;}
+.hours dt small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);}
+.hours dd{font-family:var(--display);font-size:1.05rem;white-space:nowrap;}
+.place__addr{margin-top:22px;font-size:.95rem;color:var(--muted);}
+.place__addr strong{color:var(--ink);font-weight:700;}
+.place__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.place .btn{border-color:var(--ink);color:var(--ink);}
+.place .btn--red{border-color:var(--red);color:#fff;}
+.place .btn--red:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.place .btn--ghost:hover{background:var(--ink);color:var(--paper);}
+
+/* catering */
+.catering{padding-block:var(--sect);}
+.catering-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px);}
+.catering-card{background:var(--coal2);overflow:hidden;display:flex;flex-direction:column;}
+.catering-card img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.catering-card__body{padding:clamp(20px,2.6vw,30px);}
+.catering-card h3{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.1;color:var(--cream);margin-bottom:10px;}
+.catering-card p{color:#C4B09B;font-size:.95rem;max-width:46ch;}
+.catering-card .textlink{color:var(--brass);margin-top:12px;}
+.catering-card .textlink:hover{color:var(--cream);}
+
+/* reservasi */
+.reserve{padding-block:var(--sect);}
+.reserve__grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(34px,6vw,88px);align-items:start;}
+.reserve h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,4.2vw,3.8rem);line-height:1.03;color:var(--cream);}
+.reserve h2 em{font-style:normal;color:var(--brass);}
+.reserve__lead{margin-top:18px;color:#CDB9A5;max-width:38ch;}
+.contact-list{margin-top:28px;border-top:1px solid var(--line-light);}
+.contact-list div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line-light);}
+.contact-list dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#B8A48F;font-weight:700;padding-top:3px;}
+.contact-list dd{font-size:.96rem;color:var(--cream);}
+.contact-list a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream);text-decoration:underline;text-underline-offset:4px;}
+.contact-list a:hover{color:var(--brass);}
+.form{background:var(--paper);color:var(--ink);padding:clamp(24px,3.2vw,40px);border-top:5px solid var(--red);}
+.form h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1;}
+.form__sub{margin-top:6px;margin-bottom:20px;font-size:.9rem;color:var(--muted);}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:.96rem;padding:11px 12px;color:var(--ink);background:#fff;border:1px solid rgba(27,19,16,.34);border-radius:2px;transition:border-color .18s;}
+.field textarea{min-height:88px;resize:vertical;}
+.field input::placeholder,.field textarea::placeholder{color:#6D5E52;opacity:1;}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-color:var(--ink);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field-row.three{grid-template-columns:1.2fr .8fr .8fr;}
+.form .btn{width:100%;margin-top:6px;border-color:var(--red);}
+.form__help{margin-top:12px;font-size:.79rem;color:var(--muted);line-height:1.55;}
+.status{margin-top:16px;padding:14px 16px;background:#F1E2C8;border-left:4px solid var(--red);font-size:.89rem;}
+.status[hidden]{display:none;}
+.status__actions{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px;}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font-weight:700;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;color:var(--red-deep);}
+.linkbtn:hover{color:var(--ink);}
+
+/* footer */
+.site-foot{background:#0F0B09;color:#A89683;padding:30px 0 26px;}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px;padding-bottom:20px;border-bottom:1px solid var(--line-light);}
+.foot-in .brand strong{color:var(--cream);}
+.foot-in .brand small{color:#A89683;border-left-color:var(--line-light);}
+.foot-nav{display:flex;flex-wrap:wrap;gap:4px 22px;}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.86rem;color:var(--cream);text-decoration:none;}
+.foot-nav a:hover{color:var(--brass);}
+.foot-legal{padding-top:16px;display:grid;gap:6px;font-size:.78rem;line-height:1.65;color:#A89683;max-width:92ch;}
+.foot-legal strong{color:var(--brass);letter-spacing:.08em;}
+
+/* mobile menu */
+.mobile-menu{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:22px var(--gutter);background:var(--coal);color:var(--cream);}
+.mobile-menu[open]{display:flex;flex-direction:column;}
+.mobile-menu::backdrop{background:rgba(0,0,0,.6);}
+.mm-top{display:flex;justify-content:space-between;align-items:center;}
+.mm-close{min-height:44px;padding:0 18px;border:1px solid var(--line-light);background:none;color:var(--cream);font-weight:600;font-size:.85rem;}
+.mm-nav{margin-top:11vh;display:flex;flex-direction:column;}
+.mm-nav a{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-light);font-family:var(--display);font-size:clamp(2rem,9vw,3rem);line-height:1.15;text-decoration:none;}
+.mm-nav a:hover{color:var(--brass);}
+.mm-foot{margin-top:auto;padding-top:22px;color:#C4B09B;font-size:.9rem;}
+.mm-foot a{color:var(--cream);display:inline-flex;align-items:center;min-height:44px;}
+body:has(dialog[open]){overflow:hidden;}
+
+@media (max-width:1040px){
+  .nav{display:none;}
+  .menu-btn{display:inline-flex;}
+  .hero__grid{grid-template-columns:1fr;gap:38px;}
+  .hero__media{max-width:520px;}
+  .menu-grid{grid-template-columns:1fr;}
+  .special-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .place__grid{grid-template-columns:1fr;gap:32px;}
+  .place__photo{max-width:520px;}
+  .reserve__grid{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .brand small{display:none;}
+  .hero h1{font-size:clamp(2.35rem,11vw,3.1rem);}
+  .hero__actions .btn{flex:1 1 100%;}
+  .special-grid{grid-template-columns:1fr;}
+  .catering-grid{grid-template-columns:1fr;}
+  .photostrip{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .photostrip figure:last-child{display:none;}
+  .field-row,.field-row.three{grid-template-columns:1fr;gap:0;}
+  .contact-list div{grid-template-columns:1fr;gap:2px;}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px;}
+  .hours div{grid-template-columns:1fr;}
+  .hours dd{white-space:normal;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="demo-bar" role="note"><strong>DEMO</strong>Konsep website untuk R&B Grill, bukan situs resmi.</div>
+
+<main id="main">
+<header class="wrap site-head">
+  <a class="brand" href="#main" aria-label="R&B Grill, kembali ke atas">
+    <strong>R&amp;B GRILL</strong>
+    <small>Steakhouse · Catering · Meatshop<br>Yogyakarta</small>
+  </a>
+  <nav class="nav" aria-label="Navigasi utama">
+    <a href="#menu">Menu</a>
+    <a href="#tempat">Tempat</a>
+    <a href="#catering">Catering</a>
+    <a class="nav-cta" href="#reservasi">Reservasi meja</a>
+  </nav>
+  <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="mobile-menu">Menu</button>
+</header>
+
+<section class="hero dark" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="kicker">Steakhouse &amp; grill di Yogyakarta</p>
+      <h1 id="hero-title">Steak, api, dan <em>meja panjang.</em></h1>
+      <p class="hero__lead">R&amp;B Grill menyajikan daging US Prime dan Wagyu di dua gedung di Tegalrejo, Yogyakarta. Datang makan di tempat, pesan katering untuk acara, atau belanja daging di meat shop kami.</p>
+      <div class="hero__actions">
+        <a class="btn btn--red" href="#menu">Lihat menu</a>
+        <a class="btn btn--ghost" href="#reservasi">Pesan meja</a>
+      </div>
+      <div class="hero__hours">
+        <span><strong>Gedung 1</strong> 07.00 sampai 21.30</span>
+        <span><strong>Gedung 2</strong> 11.00 sampai 22.00</span>
+      </div>
+    </div>
+    <div class="hero__media">
+      <div class="hero__frame">
+        <img src="assets/hero-steak.webp" width="1200" height="1436" alt="Steak panggang dengan kentang dan sayur di atas piring saji R&B Grill" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__tag">US Prime &amp; Wagyu<small>Dipanggang sesuai pesanan</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="menu-title">Dari panggangan <em>sampai penutup.</em></h2>
+      <p>Harga dalam ribuan rupiah (45 = Rp45.000), belum termasuk service dan pajak. Dikutip dari Menu 2026 R&amp;B Grill.</p>
+    </div>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-block">
+          <h3>Pembuka &amp; sup</h3>
+          <div class="dish"><span class="dish__name">Onion Ring<small>Dengan saus tartar</small></span><span class="dish__dots"></span><span class="dish__price">45</span></div>
+          <div class="dish"><span class="dish__name">Buffalo Chicken Wing<small>Dengan saus pedas</small></span><span class="dish__dots"></span><span class="dish__price">50</span></div>
+          <div class="dish"><span class="dish__name">Mozzarella Stick</span><span class="dish__dots"></span><span class="dish__price">55</span></div>
+          <div class="dish"><span class="dish__name">Braised Beef Finger</span><span class="dish__dots"></span><span class="dish__price">135</span></div>
+          <div class="dish"><span class="dish__name">Cream of Mushroom Soup</span><span class="dish__dots"></span><span class="dish__price">55</span></div>
+        </div>
+        <div class="menu-block">
+          <h3>Penutup &amp; minuman khas</h3>
+          <div class="dish"><span class="dish__name">Fudgy Brownies Ala Mode</span><span class="dish__dots"></span><span class="dish__price">60</span></div>
+          <div class="dish"><span class="dish__name">Strawberry Semifreddo</span><span class="dish__dots"></span><span class="dish__price">35</span></div>
+          <div class="dish"><span class="dish__name">Hot Lemon Herbs</span><span class="dish__dots"></span><span class="dish__price">35</span></div>
+          <div class="dish"><span class="dish__name">Fruit Punch</span><span class="dish__dots"></span><span class="dish__price">35</span></div>
+          <div class="dish"><span class="dish__name">Butterfly Pea Lemonade Iced</span><span class="dish__dots"></span><span class="dish__price">35</span></div>
+        </div>
+      </div>
+      <div class="menu-hot">
+        <h3>Dari panggangan</h3>
+        <p class="menu-sub">Harga per 100 gram. US Prime dan Japanese Wagyu A5.</p>
+        <div class="dish"><span class="dish__name">US Prime Rib Eye<small>Minimal 200 gram</small></span><span class="dish__dots"></span><span class="dish__price">159</span></div>
+        <div class="dish"><span class="dish__name">US Prime Tenderloin<small>Minimal 200 gram</small></span><span class="dish__dots"></span><span class="dish__price">196</span></div>
+        <div class="dish"><span class="dish__name">US Prime Striploin</span><span class="dish__dots"></span><span class="dish__price">124</span></div>
+        <div class="dish"><span class="dish__name">US Prime Short Rib Boneless<small>Minimal 400 gram</small></span><span class="dish__dots"></span><span class="dish__price">128</span></div>
+        <div class="dish"><span class="dish__name">Japanese Wagyu A5 Rib Eye<small>Minimal 300 gram</small></span><span class="dish__dots"></span><span class="dish__price">398</span></div>
+        <div class="dish"><span class="dish__name">Japanese Wagyu A5 Striploin<small>Minimal 300 gram</small></span><span class="dish__dots"></span><span class="dish__price">383</span></div>
+        <div class="dish"><span class="dish__name">Japanese Wagyu A5 Tenderloin<small>Minimal 300 gram</small></span><span class="dish__dots"></span><span class="dish__price">419</span></div>
+        <p class="menu-note">Lengkapi dengan kentang, sayuran, dan saus pilihan dengan tambahan 55.</p>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <a class="textlink" href="https://drive.google.com/file/d/1jNC9cCSBJNyddLFMdoYxoKS0HJXrSG0I/view?usp=sharing" target="_blank" rel="noopener">Lihat menu lengkap (PDF)</a>
+      <p>Menu bisa berubah mengikuti musim dan ketersediaan bahan. Tanyakan menu breakfast dan catering saat menghubungi kami.</p>
+    </div>
+  </div>
+</section>
+
+<section class="specials" aria-labelledby="specials-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="specials-title">Menu <em>Desember.</em></h2>
+      <p>Tiga sajian musim perayaan yang sedang berjalan di R&amp;B Grill.</p>
+    </div>
+    <div class="special-grid">
+      <article class="special">
+        <img src="assets/dec-dish.webp" width="1000" height="863" loading="lazy" alt="December Indulgence, US Prime short rib dengan bone marrow panggang">
+        <div class="special__body"><h3>December Indulgence</h3><p>US Prime short rib dengan grilled bone marrow dan saus.</p></div>
+      </article>
+      <article class="special">
+        <img src="assets/dessert.webp" width="900" height="1125" loading="lazy" alt="Christmas Cheesecake dengan topping buah merah">
+        <div class="special__body"><h3>Christmas Cheesecake</h3><p>Cheesecake musiman dengan saus buah merah dan sentuhan perayaan.</p></div>
+      </article>
+      <article class="special">
+        <img src="assets/drink.webp" width="900" height="1125" loading="lazy" alt="Crimson Orange, minuman merah dari berry dan jeruk">
+        <div class="special__body"><h3>Crimson Orange</h3><p>Perpaduan berry dan citrus yang disajikan dingin.</p></div>
+      </article>
+    </div>
+    <p class="specials__note">Menu Desember 2026. Tanyakan ketersediaan saat reservasi.</p>
+  </div>
+</section>
+
+<section class="place" id="tempat" aria-labelledby="tempat-title">
+  <div class="wrap place__grid">
+    <div class="place__photo">
+      <img src="assets/interior.webp" width="1000" height="1250" loading="lazy" alt="Interior ruang makan R&B Grill dengan meja kayu dan kursi rotan">
+    </div>
+    <div>
+      <h2 id="tempat-title">Dua gedung, <em>satu dapur.</em></h2>
+      <p class="place__lead">Gedung pertama buka pagi untuk sarapan dan makan siang, gedung kedua buka lebih malam. Dua-duanya di Jl. R.W. Monginsidi, Yogyakarta.</p>
+      <dl class="hours">
+        <div><dt>Gedung 1<small>Breakfast, makan siang, makan malam</small></dt><dd>07.00 – 21.30</dd></div>
+        <div><dt>Gedung 2<small>Makan siang dan malam</small></dt><dd>11.00 – 22.00</dd></div>
+      </dl>
+      <p class="place__addr"><strong>Alamat:</strong> Jl. R.W. Monginsidi No. 37, Karangwaru, Tegalrejo, Yogyakarta.<br><strong>Telepon:</strong> (0274) 545115 atau +62 812-2592-8282.</p>
+      <div class="place__actions">
+        <a class="btn btn--red" href="#reservasi">Reservasi meja</a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=R%26B+Grill+Jl.+R.W.+Monginsidi+No.37+Yogyakarta" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catering dark" id="catering" aria-labelledby="catering-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="catering-title">Bukan cuma <em>di meja restoran.</em></h2>
+      <p>Untuk acara di luar restoran dan untuk dibawa pulang ke dapurmu.</p>
+    </div>
+    <div class="catering-grid">
+      <article class="catering-card">
+        <img src="assets/plating.webp" width="900" height="1600" loading="lazy" alt="Deretan piring makanan yang disiapkan untuk acara katering">
+        <div class="catering-card__body">
+          <h3>Outdoor Catering</h3>
+          <p>Katering untuk acara kantor, keluarga, dan perayaan. Menu premium dengan pelayanan di lokasi acara.</p>
+          <a class="textlink" href="#reservasi">Tanya paket katering</a>
+        </div>
+      </article>
+      <article class="catering-card">
+        <img src="assets/crowd.webp" width="900" height="1600" loading="lazy" alt="Etalase berisi aneka produk makanan di R&amp;B Grill">
+        <div class="catering-card__body">
+          <h3>Meatshop &amp; Grocery</h3>
+          <p>Daging, sosis, dan bahan pendamping dari meat shop kami, @meatshopindoguna_jogja. Untuk stok rumah atau acara barbeku.</p>
+          <a class="textlink" href="#reservasi">Tanya stok daging</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reserve dark" id="reservasi" aria-labelledby="reserve-title">
+  <div class="wrap reserve__grid">
+    <div>
+      <h2 id="reserve-title">Pesan meja <em>atau tanya dulu.</em></h2>
+      <p class="reserve__lead">Tulis nama, tanggal, jam, dan jumlah orang. Kami siapkan draft email untuk tim R&amp;B Grill.</p>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:rbgrillyogya@gmail.com">rbgrillyogya@gmail.com</a></dd></div>
+        <div><dt>Telepon</dt><dd><a href="tel:+62274545115">(0274) 545115</a> · <a href="tel:+6281225928282">+62 812-2592-8282</a></dd></div>
+        <div><dt>Alamat</dt><dd>Jl. R.W. Monginsidi No. 37, Karangwaru, Tegalrejo, Yogyakarta</dd></div>
+        <div><dt>Jam buka</dt><dd>Gedung 1: 07.00–21.30 · Gedung 2: 11.00–22.00</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/rnbgrilljogja/" target="_blank" rel="noopener">@rnbgrilljogja</a></dd></div>
+      </dl>
+    </div>
+
+    <form class="form" id="inquiry">
+      <h3>Form reservasi</h3>
+      <p class="form__sub">Tombol di bawah membuka aplikasi email di perangkatmu.</p>
+      <div class="field">
+        <label for="f-name">Nama</label>
+        <input id="f-name" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required>
+      </div>
+      <div class="field-row three">
+        <div class="field">
+          <label for="f-date">Tanggal</label>
+          <input id="f-date" name="tanggal" type="date">
+        </div>
+        <div class="field">
+          <label for="f-time">Jam</label>
+          <select id="f-time" name="jam">
+            <option>07.30</option><option>09.00</option><option>11.30</option><option>12.30</option><option>14.00</option><option>17.30</option><option>19.00</option><option>20.00</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-pax">Jumlah orang</label>
+          <input id="f-pax" name="orang" type="number" min="1" max="200" value="2" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-place">Untuk</label>
+          <select id="f-place" name="tempat">
+            <option>Makan di Gedung 1</option>
+            <option>Makan di Gedung 2</option>
+            <option>Katering acara</option>
+            <option>Meatshop &amp; grocery</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-phone">Nomor kontak</label>
+          <input id="f-phone" name="kontak" type="text" inputmode="tel" placeholder="Nomor yang bisa dihubungi">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-note">Catatan</label>
+        <textarea id="f-note" name="catatan" placeholder="Contoh: meja untuk 4 orang, ada perayaan ulang tahun."></textarea>
+      </div>
+      <button class="btn btn--red" type="submit">Buka draft email</button>
+      <p class="form__help">Pesan belum terkirim sebelum kamu menekan kirim di aplikasi emailmu. Ini halaman demo.</p>
+      <div class="status" id="form-status" role="status" aria-live="polite" hidden>
+        <p id="status-text"></p>
+        <div class="status__actions">
+          <button class="linkbtn" type="button" id="copy-msg">Salin pesan</button>
+          <a class="linkbtn" id="reopen-mail" href="mailto:rbgrillyogya@gmail.com">Buka ulang email</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="#main">
+        <strong>R&amp;B GRILL</strong>
+        <small>Steakhouse · Catering · Meatshop</small>
+      </a>
+      <nav class="foot-nav" aria-label="Navigasi footer">
+        <a href="#menu">Menu</a>
+        <a href="#tempat">Tempat</a>
+        <a href="#catering">Catering</a>
+        <a href="#reservasi">Reservasi</a>
+        <a href="https://www.instagram.com/rnbgrilljogja/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p><strong>DEMO.</strong> Halaman ini konsep website oleh Kresna untuk R&amp;B Grill dan bukan situs resmi. Foto, menu, harga, dan kontak diambil dari arsip Instagram @rnbgrilljogja, tautan Linktree R&amp;B Grill, dan Menu 2026 R&amp;B Grill pada Desember 2026.</p>
+      <p>Fotografi: arsip Instagram @rnbgrilljogja. Konsep dan desain demo: Kresna.</p>
+    </div>
+  </div>
+</footer>
+</main>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Menu utama">
+  <div class="mm-top">
+    <strong style="font-family:var(--display);font-size:1.3rem;color:var(--cream)">R&amp;B GRILL</strong>
+    <button class="mm-close" type="button" data-close-menu>Tutup</button>
+  </div>
+  <nav class="mm-nav" aria-label="Navigasi mobile">
+    <a href="#menu">Menu</a>
+    <a href="#tempat">Tempat</a>
+    <a href="#catering">Catering</a>
+    <a href="#reservasi">Reservasi</a>
+  </nav>
+  <div class="mm-foot"><a href="mailto:rbgrillyogya@gmail.com">rbgrillyogya@gmail.com</a></div>
+</dialog>
+
+<script>
+(function(){
+  var menu=document.getElementById('mobile-menu'),openBtn=document.getElementById('menu-open');
+  openBtn.addEventListener('click',function(){ if(menu.showModal) menu.showModal(); else menu.setAttribute('open',''); openBtn.setAttribute('aria-expanded','true'); });
+  menu.querySelector('[data-close-menu]').addEventListener('click',function(){menu.close();});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.close();});});
+  menu.addEventListener('close',function(){openBtn.setAttribute('aria-expanded','false');});
+  var form=document.getElementById('inquiry'),status=document.getElementById('form-status'),statusText=document.getElementById('status-text'),reopen=document.getElementById('reopen-mail'),copyBtn=document.getElementById('copy-msg'),lastBody='';
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    var name=document.getElementById('f-name').value.trim();
+    var dateVal=document.getElementById('f-date').value;
+    var dateText='belum ditentukan';
+    if(dateVal){var d=new Date(dateVal+'T00:00:00'); if(!isNaN(d.getTime())) dateText=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(d);}
+    var time=document.getElementById('f-time').value;
+    var pax=document.getElementById('f-pax').value||'-';
+    var place=document.getElementById('f-place').value;
+    var phone=document.getElementById('f-phone').value.trim()||'-';
+    var note=document.getElementById('f-note').value.trim()||'-';
+    var subject='Reservasi / pertanyaan R&B Grill: '+name+', '+dateText;
+    lastBody='Halo R&B Grill,\n\nSaya '+name+'.\nKeperluan: '+place+'\nTanggal: '+dateText+'\nJam: '+time+'\nJumlah orang: '+pax+'\nNomor kontak: '+phone+'\nCatatan: '+note+'\n\nTerima kasih.';
+    var mailto='mailto:rbgrillyogya@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastBody);
+    reopen.href=mailto; statusText.textContent='Draft email untuk R&B Grill sudah disiapkan. Kalau aplikasi emailmu tidak terbuka otomatis, salin pesannya dan kirim ke rbgrillyogya@gmail.com.'; status.hidden=false; window.location.href=mailto;
+  });
+  copyBtn.addEventListener('click',function(){
+    if(!lastBody) return;
+    function done(ok){copyBtn.textContent=ok?'Pesan tersalin':'Tidak bisa menyalin, pilih manual';setTimeout(function(){copyBtn.textContent='Salin pesan';},2400);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=lastBody;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(err){ok=false;}document.body.removeChild(ta);done(ok);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastBody).then(function(){done(true);},fallback);}else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>
